@@ -165,12 +165,6 @@ class TrafficLightRosNode:
         self.imgsz = int(rospy.get_param("~imgsz", 640))
         self.pub_det_topic = rospy.get_param("~pub_detections_topic", "/traffic/detections")
         self.pub_img_topic = rospy.get_param("~pub_image_topic", "/traffic/image_bbox/compressed")
-        self.min_detection_aspect_ratio = float(
-            rospy.get_param(
-                "~min_detection_aspect_ratio",
-                2.0,
-            )
-        )
 
         require_cuda_device()
         self.detector_device = GPU_YOLO_DEVICE
@@ -268,15 +262,6 @@ class TrafficLightRosNode:
             det_conf = float(det_conf)
             bbox = clip_bbox(box.tolist(), img_w, img_h)
             x1, y1, x2, y2 = bbox
-            aspect_ratio = float(max(1, x2 - x1)) / float(max(1, y2 - y1))
-            if aspect_ratio < self.min_detection_aspect_ratio:
-                rospy.logdebug(
-                    "Dropping traffic light candidate with aspect %.3f < %.3f",
-                    aspect_ratio,
-                    self.min_detection_aspect_ratio,
-                )
-                continue
-
             crop_bbox = pad_bbox(box.tolist(), self.padding_ratio, img_w, img_h)
             crop_x1, crop_y1, crop_x2, crop_y2 = crop_bbox
             crop = image_bgr[crop_y1:crop_y2, crop_x1:crop_x2]

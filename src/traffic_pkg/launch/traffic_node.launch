@@ -15,7 +15,6 @@
   <arg name="iou"                default="0.7" />
   <arg name="padding_ratio"      default="0.1" />
   <arg name="imgsz"              default="640" />
-  <arg name="min_detection_aspect_ratio"          default="2.0" />
 
   <group ns="$(arg ns)">
     <param name="/use_sim_time" value="$(arg use_sim_time)"/>
@@ -36,7 +35,6 @@
       <param name="iou"                  value="$(arg iou)"/>
       <param name="padding_ratio"        value="$(arg padding_ratio)"/>
       <param name="imgsz"                value="$(arg imgsz)"/>
-      <param name="min_detection_aspect_ratio"          value="$(arg min_detection_aspect_ratio)"/>
       <param name="pub_detections_topic" value="$(arg pub_detections)"/>
       <param name="pub_image_topic"      value="$(arg pub_image)"/>
 
